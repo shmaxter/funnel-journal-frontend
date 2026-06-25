@@ -1,0 +1,411 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #080a0f;
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell,
+.auth-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.16), transparent 34rem),
+    radial-gradient(circle at 88% 10%, rgba(52, 211, 153, 0.14), transparent 30rem),
+    #080a0f;
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.45) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 22px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  color: #67e8f9;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.topbar h1 {
+  margin: 6px 0 0;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.user-chip {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,.05);
+  padding: 6px 8px 6px 14px;
+  color: rgba(255,255,255,.72);
+}
+
+.user-chip button,
+.rail-head button,
+.quest-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+}
+
+.dashboard {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 22px 32px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.rail,
+.workbench,
+.auth-card {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  background: rgba(6, 10, 18, .78);
+  backdrop-filter: blur(18px);
+}
+
+.rail {
+  padding: 16px;
+}
+
+.rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.objective-form,
+.quest-composer,
+.auth-card form {
+  display: grid;
+  gap: 10px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,.05);
+  color: #fff;
+  padding: 11px 12px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(103, 232, 249, .55);
+}
+
+form button,
+.action-strip button,
+.mode-toggle {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #67e8f9;
+  color: #071014;
+  padding: 0 14px;
+  font-weight: 900;
+}
+
+.objective-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.objective {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+}
+
+.objective.active {
+  border-color: rgba(103, 232, 249, .55);
+  background: rgba(103, 232, 249, .1);
+}
+
+.objective span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 850;
+}
+
+.objective small {
+  color: rgba(255,255,255,.42);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 10px;
+}
+
+.workbench {
+  min-height: 640px;
+  padding: 18px;
+}
+
+.objective-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 18px;
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(103, 232, 249, .13), rgba(52, 211, 153, .07)),
+    rgba(255,255,255,.035);
+  padding: 22px;
+}
+
+.objective-hero h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1;
+}
+
+.objective-hero p {
+  margin-bottom: 0;
+  color: rgba(255,255,255,.65);
+  line-height: 1.55;
+}
+
+.meter {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: rgba(0,0,0,.25);
+}
+
+.meter strong {
+  color: #86efac;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.meter span {
+  color: rgba(255,255,255,.5);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.action-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: rgba(255,255,255,.55);
+}
+
+.quest-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.quest-composer,
+.quest {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+  padding: 14px;
+}
+
+.quests {
+  display: grid;
+  gap: 10px;
+}
+
+.quest {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.quest.done {
+  opacity: .68;
+}
+
+.quest.done h3 {
+  text-decoration: line-through;
+}
+
+.quest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.quest-meta span {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 999px;
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.55);
+  padding: 3px 7px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.quest h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.quest p,
+.quest li,
+.empty,
+.blank-state p,
+.auth-card p {
+  color: rgba(255,255,255,.6);
+  line-height: 1.5;
+}
+
+.quest ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.blank-state {
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  color: rgba(255,255,255,.72);
+}
+
+.auth-shell {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  padding: 28px;
+}
+
+.auth-card h1 {
+  margin: 8px 0;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.mode-toggle {
+  width: 100%;
+  margin-top: 12px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.error {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin: 0 auto 12px;
+  max-width: 1280px;
+  border: 1px solid rgba(248,113,113,.35);
+  border-radius: 8px;
+  background: rgba(127,29,29,.42);
+  color: #fecaca;
+  padding: 10px 14px;
+}
+
+@media (max-width: 980px) {
+  .dashboard,
+  .quest-grid,
+  .objective-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .meter {
+    min-height: 120px;
+  }
+}
